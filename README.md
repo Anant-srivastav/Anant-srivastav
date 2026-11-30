@@ -3,7 +3,8 @@
 **Final-year B.Tech CSE student at KIIT** building end-to-end AI systems, from data pipelines and model training to deployed dashboards, plus hardware robotics on the side.
 
 - 🔭 Built **NeuroGuard**, an explainable AI predictive-maintenance system for jet engines
-- 🧠 Interests: Machine Learning, Deep Learning, time-series forecasting, Computer Vision, Robotics
+- ⚙️ Built a **GPT-2 inference engine** in pure NumPy, with a KV cache and 8-bit quantization
+- 🧠 Interests: Machine Learning, Deep Learning, LLM inference, time-series forecasting, Computer Vision, Robotics
 - 🎓 Graduating in 2027, open to **AI/ML internships and full-time roles**
 - 📫 Reach me on [LinkedIn](https://www.linkedin.com/in/anant-srivastav-26b916321)
 
@@ -18,6 +19,14 @@ Predicts the **Remaining Useful Life** of turbofan engines from 21 sensor stream
 - Streamlit dashboard with fleet risk triage and auto-generated PDF maintenance reports
 
 `Python` `PyTorch` `scikit-learn` `XGBoost` `LightGBM` `CatBoost` `Streamlit`
+
+### ⚙️ GPT-2 Inference Engine From Scratch
+Runs the real pretrained **GPT-2 (124M)** in pure NumPy, with no PyTorch. Logits match Hugging Face to within **7e-4**. → [Repo](https://github.com/Anant-srivastav/gpt2-inference-engine)
+- Hand-written BPE tokenizer, safetensors weight parser, transformer forward pass and top-k / top-p sampling, covered by 112 tests
+- **KV cache** for an **8.3x** generation speedup (159 tokens/s on CPU)
+- **8-bit quantization** for **4x** smaller weights at a 10–12% perplexity cost
+
+`Python` `NumPy` `Transformers` `BPE` `KV cache` `Quantization`
 
 ### 🌐 Sampurn Electroworks: Company Website
 Built and deployed a live, responsive business website → [sampurnelectroworks.com](https://www.sampurnelectroworks.com)
