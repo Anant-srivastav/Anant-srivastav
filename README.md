@@ -1,0 +1,40 @@
+# Hi, I'm Anant Srivastav 👋
+
+**Final-year B.Tech CSE student at KIIT** building end-to-end AI systems, from data pipelines and model training to deployed dashboards, plus hardware robotics on the side.
+
+- 🔭 Built **NeuroGuard**, an explainable AI predictive-maintenance system for jet engines
+- 🧠 Interests: Machine Learning, Deep Learning, time-series forecasting, Computer Vision, Robotics
+- 🎓 Graduating in 2027, open to **AI/ML internships and full-time roles**
+- 📫 Reach me on [LinkedIn](https://www.linkedin.com/in/anant-srivastav-26b916321)
+
+---
+
+## 🚀 Featured projects
+
+### 🛩️ NeuroGuard: AI Predictive Maintenance for Jet Engines
+Predicts the **Remaining Useful Life** of turbofan engines from 21 sensor streams using the NASA C-MAPSS dataset. Ensemble reaches **10.6–12.6 cycles RMSE** on NASA's four test sets. → [Repo](https://github.com/Anant-srivastav/neuroguard)
+- Benchmarks **28 models** (14 classical ML + 14 deep-learning: LSTM, TCN, InceptionTime, Transformer, TSMixer, …) and combines the top 5 into a weighted ensemble
+- Condition-aware normalization (K-Means flight regimes), calibrated 90% prediction intervals, autoencoder anomaly detection, sensor-level explanations
+- Streamlit dashboard with fleet risk triage and auto-generated PDF maintenance reports
+
+`Python` `PyTorch` `scikit-learn` `XGBoost` `LightGBM` `CatBoost` `Streamlit`
+
+### 🌐 Sampurn Electroworks: Company Website
+Built and deployed a live, responsive business website → [sampurnelectroworks.com](https://www.sampurnelectroworks.com)
+
+`HTML` `CSS` `JavaScript`
+
+### 🤖 Robotics & Embedded
+- **Fire-Extinguishing Robot**: ESP32 robot that detects fire, drives toward it and triggers a pump
+- **Obstacle-Avoiding Car**: self-navigating ESP32 car using sensor-based collision avoidance
+- **Solar Road Safety Light**: off-grid light that charges by day and switches on automatically at night
+
+---
+
+## 🛠️ Tech stack
+
+**Languages:** Python · SQL · JavaScript · HTML · CSS
+**ML / DL:** PyTorch · TensorFlow · scikit-learn · XGBoost · LightGBM · CatBoost
+**Data & Apps:** Pandas · NumPy · Matplotlib · Streamlit
+**Hardware:** ESP32 · sensors & actuators · motor control · IoT
+**Tools:** Git · GitHub · VS Code
