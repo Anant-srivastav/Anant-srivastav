@@ -4,6 +4,7 @@
 
 - 🔭 Built **NeuroGuard**, an explainable AI predictive-maintenance system for jet engines
 - ⚙️ Built a **GPT-2 inference engine** in pure NumPy, with a KV cache and 8-bit quantization
+- 🚦 Built a **vLLM-style LLM serving engine** on top of it: paged KV cache, continuous batching, speculative decoding
 - 🧠 Interests: Machine Learning, Deep Learning, LLM inference, time-series forecasting, Computer Vision, Robotics
 - 🎓 Graduating in 2027, open to **AI/ML internships and full-time roles**
 - 📫 Reach me on [LinkedIn](https://www.linkedin.com/in/anant-srivastav-26b916321)
@@ -27,6 +28,15 @@ Runs the real pretrained **GPT-2 (124M)** in pure NumPy, with no PyTorch. Logits
 - **8-bit quantization** for **4x** smaller weights at a 10–12% perplexity cost
 
 `Python` `NumPy` `Transformers` `BPE` `KV cache` `Quantization`
+
+### 🚦 LLM Serving Engine From Scratch
+A vLLM-style serving engine for GPT-2 in pure NumPy, built on the inference engine above. → [Repo](https://github.com/Anant-srivastav/llm-serving-engine)
+- **Paged KV cache**, **continuous batching**, chunked prefill and preemption, with output identical token for token to the single-request engine
+- Continuous batching gives **50x faster time to first token** than static batching; throughput scales **4.2x** to 702 tokens/s on CPU
+- **Speculative decoding** (GPT-2 small drafts, GPT-2 medium verifies) with exact rejection sampling, plus an analysis of why it is slower on CPU
+- **OpenAI-compatible streaming API** (`/v1/completions`), load-tested at 800 tokens/s with 64 clients; 37 tests
+
+`Python` `NumPy` `FastAPI` `asyncio` `LLM serving` `Speculative decoding`
 
 ### 🌐 Sampurn Electroworks: Company Website
 Built and deployed a live, responsive business website → [sampurnelectroworks.com](https://www.sampurnelectroworks.com)
