@@ -5,6 +5,8 @@
 - 🔭 Built **NeuroGuard**, an explainable AI predictive-maintenance system for jet engines
 - ⚙️ Built a **GPT-2 inference engine** in pure NumPy, with a KV cache and 8-bit quantization
 - 🚦 Built a **vLLM-style LLM serving engine** on top of it: paged KV cache, continuous batching, speculative decoding
+- 🔥 Wrote **GPU kernels in Metal** that run GPT-2 faster than PyTorch on Apple silicon
+- 🌫️ Built a **72-hour air-quality (PM2.5) forecaster** for 8 cities with uncertainty bands
 - 🧠 Interests: Machine Learning, Deep Learning, LLM inference, time-series forecasting, Computer Vision, Robotics
 - 🎓 Graduating in 2027, open to **AI/ML internships and full-time roles**
 - 📫 Reach me on [LinkedIn](https://www.linkedin.com/in/anant-srivastav-26b916321)
@@ -38,6 +40,23 @@ A vLLM-style serving engine for GPT-2 in pure NumPy, built on the inference engi
 
 `Python` `NumPy` `FastAPI` `asyncio` `LLM serving` `Speculative decoding`
 
+### 🔥 GPT-2 on the Apple GPU, With Hand-Written Metal Kernels
+Runs GPT-2 on the M4 Pro GPU through **GPU kernels I wrote in Metal**, called from Python through a ~100-line Objective-C runtime. No PyTorch or MLX. → [Repo](https://github.com/Anant-srivastav/gpt2-metal)
+- Matmul kernel reads each weight once for up to 8 tokens, so checking 7 tokens costs **1.2x** one token (vs **3.7x** with NumPy on CPU)
+- That turns **speculative decoding** from **0.64x** (slower) on CPU into **1.3x faster** on GPU, with output identical to the big model alone
+- **107 tokens/s** on GPT-2 medium, vs 78 for PyTorch (MPS) and 57 for NumPy; large matmuls reach 200–240 GB/s of the chip's 273 GB/s
+- 22 tests check every kernel against NumPy
+
+`Metal` `GPU kernels` `Objective-C` `Python` `ctypes` `Speculative decoding`
+
+### 🌫️ Air-Quality Forecaster: 72-Hour PM2.5 Forecasts
+Forecasts hourly PM2.5 for the next **72 hours** in 8 cities (Delhi, Bangkok, Tokyo, London, …) with an **80% uncertainty band**. → [Repo](https://github.com/Anant-srivastav/air-quality-forecaster)
+- Data pipeline joins OpenAQ sensor readings (~40,000 files) with hourly weather from Open-Meteo, 2024–2026
+- GRU encoder-decoder shared across cities, with a city embedding and quantile (pinball) loss
+- Backtest on a held-out year: **32% lower error than persistence**, and beats a gradient-boosting baseline in 7 of 8 cities
+
+`Python` `PyTorch` `GRU` `Time-series forecasting` `Pandas` `scikit-learn`
+
 ### 🌐 Sampurn Electroworks: Company Website
 Built and deployed a live, responsive business website → [sampurnelectroworks.com](https://www.sampurnelectroworks.com)
 
@@ -52,7 +71,7 @@ Built and deployed a live, responsive business website → [sampurnelectroworks.
 
 ## 🛠️ Tech stack
 
-**Languages:** Python · SQL · JavaScript · HTML · CSS
+**Languages:** Python · SQL · JavaScript · Metal (GPU kernels) · HTML · CSS
 **ML / DL:** PyTorch · TensorFlow · scikit-learn · XGBoost · LightGBM · CatBoost
 **Data & Apps:** Pandas · NumPy · Matplotlib · Streamlit
 **Hardware:** ESP32 · sensors & actuators · motor control · IoT
