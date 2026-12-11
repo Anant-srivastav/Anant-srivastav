@@ -7,7 +7,8 @@
 - 🚦 Built a **vLLM-style LLM serving engine** on top of it: paged KV cache, continuous batching, speculative decoding
 - 🔥 Wrote **GPU kernels in Metal** that run GPT-2 faster than PyTorch on Apple silicon
 - 🌫️ Built a **72-hour air-quality (PM2.5) forecaster** for 8 cities with uncertainty bands
-- 🧠 Interests: Machine Learning, Deep Learning, LLM inference, time-series forecasting, Computer Vision, Robotics
+- ♟️ Built **AlphaZero from scratch**: a four-in-a-row player that learns only from self-play
+- 🧠 Interests: Machine Learning, Deep Learning, Reinforcement Learning, LLM inference, time-series forecasting, Computer Vision, Robotics
 - 🎓 Graduating in 2027, open to **AI/ML internships and full-time roles**
 - 📫 Reach me on [LinkedIn](https://www.linkedin.com/in/anant-srivastav-26b916321)
 
@@ -56,6 +57,14 @@ Forecasts hourly PM2.5 for the next **72 hours** in 8 cities (Delhi, Bangkok, To
 - Backtest on a held-out year: **32% lower error than persistence**, and beats a gradient-boosting baseline in 7 of 8 cities
 
 `Python` `PyTorch` `GRU` `Time-series forecasting` `Pandas` `scikit-learn`
+
+### ♟️ AlphaZero From Scratch: Four-in-a-Row
+Learns four-in-a-row with **no human games and no hand-written strategy**: it plays itself, trains a neural network on those games, and repeats. → [Repo](https://github.com/Anant-srivastav/alphazero-from-scratch)
+- Monte Carlo tree search (PUCT) batched across 256 games at once, a residual CNN with policy and value outputs, and a replay buffer
+- After 120 iterations (30,720 self-play games): beats depth-8 alpha-beta search **31–4** (5 draws), about **1040 Elo** above random play
+- Checked against an exact solver: picks a best move in **91.8%** of 500 solved positions; web page to play against it; 37 tests
+
+`Python` `PyTorch` `Reinforcement learning` `MCTS` `Self-play`
 
 ### 🌐 Sampurn Electroworks: Company Website
 Built and deployed a live, responsive business website → [sampurnelectroworks.com](https://www.sampurnelectroworks.com)
