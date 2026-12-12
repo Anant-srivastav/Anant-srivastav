@@ -8,6 +8,7 @@
 - 🔥 Wrote **GPU kernels in Metal** that run GPT-2 faster than PyTorch on Apple silicon
 - 🌫️ Built a **72-hour air-quality (PM2.5) forecaster** for 8 cities with uncertainty bands
 - ♟️ Built **AlphaZero from scratch**: a four-in-a-row player that learns only from self-play
+- 🚢 Built **Ship Check**, a Jira app that gives a GO / NO-GO verdict for releases, usable from AI agents via MCP
 - 🧠 Interests: Machine Learning, Deep Learning, Reinforcement Learning, LLM inference, time-series forecasting, Computer Vision, Robotics
 - 🎓 Graduating in 2027, open to **AI/ML internships and full-time roles**
 - 📫 Reach me on [LinkedIn](https://www.linkedin.com/in/anant-srivastav-26b916321)
@@ -65,6 +66,14 @@ Learns four-in-a-row with **no human games and no hand-written strategy**: it pl
 - Checked against an exact solver: picks a best move in **91.8%** of 500 solved positions; web page to play against it; 37 tests
 
 `Python` `PyTorch` `Reinforcement learning` `MCTS` `Self-play`
+
+### 🚢 Ship Check: Release Readiness for Jira
+A Jira app on Atlassian Forge that answers **"can this release or sprint ship, and if not, what is in the way?"** → [Repo](https://github.com/Anant-srivastav/ship-check)
+- Gives a **GO / CAUTION / NO-GO** verdict, a confidence score and the exact issues behind each risk (blocked work, overdue dates, unassigned or stalled issues)
+- Rules are plain, tested code, not an LLM, so the verdict is repeatable; risks escalate as the deadline nears
+- One codebase serves a **Rovo AI agent**, **MCP tools** for clients like Claude and Cursor, and a Jira project page; read-only, 12 tests
+
+`JavaScript` `Atlassian Forge` `Jira REST API` `MCP` `AI agents`
 
 ### 🌐 Sampurn Electroworks: Company Website
 Built and deployed a live, responsive business website → [sampurnelectroworks.com](https://www.sampurnelectroworks.com)
