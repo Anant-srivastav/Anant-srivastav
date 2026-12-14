@@ -8,10 +8,11 @@
 - 🔥 Wrote **GPU kernels in Metal** that run GPT-2 faster than PyTorch on Apple silicon
 - 🌫️ Built a **72-hour air-quality (PM2.5) forecaster** for 8 cities with uncertainty bands
 - ♟️ Built **AlphaZero from scratch**: a four-in-a-row player that learns only from self-play
+- 🐕 Trained a **Unitree Go1 robot dog to walk** over slopes, stairs and obstacles with reinforcement learning, on a laptop CPU
 - 🚢 Built **Ship Check**, a Jira app that gives a GO / NO-GO verdict for releases, usable from AI agents via MCP
 - 🧠 Interests: Machine Learning, Deep Learning, Reinforcement Learning, LLM inference, time-series forecasting, Computer Vision, Robotics
 - 🎓 Graduating in 2027, open to **AI/ML internships and full-time roles**
-- 📫 Reach me on [LinkedIn](https://www.linkedin.com/in/anant-srivastav-26b916321)
+- 📫 Reach me on [LinkedIn](https://www.linkedin.com/in/anant-srivastav-26b916321) · models and live demos on [Hugging Face](https://huggingface.co/ANANT786)
 
 ---
 
@@ -60,12 +61,21 @@ Forecasts hourly PM2.5 for the next **72 hours** in 8 cities (Delhi, Bangkok, To
 `Python` `PyTorch` `GRU` `Time-series forecasting` `Pandas` `scikit-learn`
 
 ### ♟️ AlphaZero From Scratch: Four-in-a-Row
-Learns four-in-a-row with **no human games and no hand-written strategy**: it plays itself, trains a neural network on those games, and repeats. → [Repo](https://github.com/Anant-srivastav/alphazero-from-scratch)
+Learns four-in-a-row with **no human games and no hand-written strategy**: it plays itself, trains a neural network on those games, and repeats. → [Repo](https://github.com/Anant-srivastav/alphazero-from-scratch) · [Play it](https://huggingface.co/spaces/ANANT786/alphazero-four-in-a-row)
 - Monte Carlo tree search (PUCT) batched across 256 games at once, a residual CNN with policy and value outputs, and a replay buffer
 - After 120 iterations (30,720 self-play games): beats depth-8 alpha-beta search **31–4** (5 draws), about **1040 Elo** above random play
 - Checked against an exact solver: picks a best move in **91.8%** of 500 solved positions; web page to play against it; 37 tests
 
 `Python` `PyTorch` `Reinforcement learning` `MCTS` `Self-play`
+
+### 🐕 Go1 Robot Dog Locomotion: Teacher → Student RL
+Teaches a simulated **Unitree Go1** quadruped to walk over slopes, stairs and obstacles, trained entirely on a laptop CPU with no GPU. → [Repo](https://github.com/Anant-srivastav/go1-locomotion-rl) · [Model](https://huggingface.co/ANANT786/go1-locomotion-teacher-student) · [Demo](https://huggingface.co/spaces/ANANT786/go1-stairs-on-a-cpu)
+- **PPO** in MuJoCo with a 10-level terrain curriculum and domain randomization (friction, payload, motor strength, pushes); 100M steps at ~6.5k steps/s
+- A privileged **teacher** (sees terrain and physics) is distilled with **DAgger** into a **blind student** that uses only its own joint history, as a real robot would
+- Student: **0% falls** with a +6 kg payload (3x the training maximum) and on near-ice friction, and falls **4x less** than the teacher under hard shoves
+- Fixed six training failures (reward collapse, a "stand still" optimum, curriculum bugs), raising stair survival from **19% to 84%**
+
+`Python` `PyTorch` `MuJoCo` `PPO` `DAgger` `Reinforcement learning` `Robotics`
 
 ### 🚢 Ship Check: Release Readiness for Jira
 A Jira app on Atlassian Forge that answers **"can this release or sprint ship, and if not, what is in the way?"** → [Repo](https://github.com/Anant-srivastav/ship-check)
@@ -92,5 +102,6 @@ Built and deployed a live, responsive business website → [sampurnelectroworks.
 **Languages:** Python · SQL · JavaScript · Metal (GPU kernels) · HTML · CSS
 **ML / DL:** PyTorch · TensorFlow · scikit-learn · XGBoost · LightGBM · CatBoost
 **Data & Apps:** Pandas · NumPy · Matplotlib · Streamlit
+**Simulation:** MuJoCo
 **Hardware:** ESP32 · sensors & actuators · motor control · IoT
 **Tools:** Git · GitHub · VS Code
