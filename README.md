@@ -73,7 +73,7 @@ Teaches a simulated **Unitree Go1** quadruped to walk over slopes, stairs and ob
 - **PPO** in MuJoCo with a 10-level terrain curriculum and domain randomization (friction, payload, motor strength, pushes); 100M steps at ~6.5k steps/s
 - A privileged **teacher** (sees terrain and physics) is distilled with **DAgger** into a **blind student** that uses only its own joint history, as a real robot would
 - Student: **0% falls** with a +6 kg payload (3x the training maximum) and on near-ice friction, and falls **4x less** than the teacher under hard shoves
-- Fixed six training failures (reward collapse, a "stand still" optimum, curriculum bugs), raising stair survival from **19% to 84%**
+- Fixed six training failures (reward collapse, a "stand still" optimum, curriculum bugs)
 
 `Python` `PyTorch` `MuJoCo` `PPO` `DAgger` `Reinforcement learning` `Robotics`
 
