@@ -9,7 +9,6 @@
 - 🌫️ Built a **72-hour air-quality (PM2.5) forecaster** for 8 cities with uncertainty bands
 - ♟️ Built **AlphaZero from scratch**: a four-in-a-row player that learns only from self-play
 - 🐕 Trained a **Unitree Go1 robot dog to walk** over slopes, stairs and obstacles with reinforcement learning, on a laptop CPU
-- 🦾 Trained a **Franka Panda robot arm to pick up objects** in simulation, using only a camera and its own joint readings, on a laptop
 - 🦾 Trained a **simulated robot arm to pick up objects from a camera image**, with reinforcement learning and imitation learning
 - 🚢 Built **Ship Check**, a Jira app that gives a GO / NO-GO verdict for releases, usable from AI agents via MCP
 - 🧠 Interests: Machine Learning, Deep Learning, Reinforcement Learning, LLM inference, time-series forecasting, Computer Vision, Robotics
@@ -85,15 +84,6 @@ Teaches a simulated **Franka Panda** arm to pick up cubes using only a 64x64 col
 - Student: **100%** success over 500 test episodes with a clean camera and **99.6%** with a noisy one (simulation only)
 - Found and fixed a **reward hack**: the teacher kept lifting the cube but never finished the hold. Success went from 22% to 100%
 - Reports what did not work too: a camera student with a turning wrist reached only 66% on rotated cubes, against 91% without the wrist; 42 tests
-
-`Python` `PyTorch` `MuJoCo` `PPO` `DAgger` `Imitation learning` `Robotics`
-
-### 🦾 Grasping Arm: Learning to Pick Up Objects From a Camera
-Teaches a simulated **Franka Panda** arm to find, grasp and lift a cube using a 64x64 colour-and-depth camera and its own joint readings. → [Repo](https://github.com/Anant-srivastav/grasping-arm-rl)
-- Best camera student: **100%** success over 500 test episodes with random cube size, weight, friction, colour, lighting and camera position, and **99.6%** with a noisy camera
-- A **PPO** teacher that sees the exact cube position is distilled with **DAgger** into the camera student; changing only the teacher moved the student from **72.8% to 99.4%**
-- Reports what failed too: a student that could turn its wrist did worse on rotated cubes (66%) than one that couldn't (91%)
-- Built with an AI coding agent (Claude); 42 tests
 
 `Python` `PyTorch` `MuJoCo` `PPO` `DAgger` `Imitation learning` `Robotics`
 
