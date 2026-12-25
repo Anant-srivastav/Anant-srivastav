@@ -79,7 +79,7 @@ Teaches a simulated **Unitree Go1** quadruped to walk over slopes, stairs and ob
 `Python` `PyTorch` `MuJoCo` `PPO` `DAgger` `Reinforcement learning` `Robotics`
 
 ### 🦾 Robot Arm Grasping: Camera-Only Student
-Teaches a simulated **Franka Panda** arm to pick up cubes using only a 64x64 colour-and-depth camera and its own joint readings. → [Repo](https://github.com/Anant-srivastav/grasping-arm-rl) · [Report](https://github.com/Anant-srivastav/grasping-arm-rl/blob/main/docs/REPORT.md)
+Teaches a simulated **Franka Panda** arm to pick up cubes using only a 64x64 colour-and-depth camera and its own joint readings. → [Repo](https://github.com/Anant-srivastav/grasping-arm-rl) · [Report](https://github.com/Anant-srivastav/grasping-arm-rl/blob/main/docs/REPORT.md) · [Model](https://huggingface.co/ANANT786/grasping-arm-camera-student)
 - A **PPO teacher** that sees the cube's exact position is distilled with **DAgger** into a camera-only student, on scenes with random cube size, weight, friction, colour, lighting and camera position
 - Student: **100%** success over 500 test episodes with a clean camera and **99.6%** with a noisy one (simulation only)
 - Found and fixed a **reward hack**: the teacher kept lifting the cube but never finished the hold. Success went from 22% to 100%
