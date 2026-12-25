@@ -84,6 +84,7 @@ Teaches a simulated **Franka Panda** arm to pick up cubes using only a 64x64 col
 - Student: **100%** success over 500 test episodes with a clean camera and **99.6%** with a noisy one (simulation only)
 - Found and fixed a **reward hack**: the teacher kept lifting the cube but never finished the hold. Success went from 22% to 100%
 - Reports what did not work too: a camera student with a turning wrist reached only 66% on rotated cubes, against 91% without the wrist; 42 tests
+- Built with an AI coding agent (Claude)
 
 `Python` `PyTorch` `MuJoCo` `PPO` `DAgger` `Imitation learning` `Robotics`
 
