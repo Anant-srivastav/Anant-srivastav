@@ -9,6 +9,7 @@
 - 🌫️ Built a **72-hour air-quality (PM2.5) forecaster** for 8 cities with uncertainty bands
 - ♟️ Built **AlphaZero from scratch**: a four-in-a-row player that learns only from self-play
 - 🐕 Trained a **Unitree Go1 robot dog to walk** over slopes, stairs and obstacles with reinforcement learning, on a laptop CPU
+- 🦾 Trained a **simulated robot arm to pick up objects from a camera image**, with reinforcement learning and imitation learning
 - 🚢 Built **Ship Check**, a Jira app that gives a GO / NO-GO verdict for releases, usable from AI agents via MCP
 - 🧠 Interests: Machine Learning, Deep Learning, Reinforcement Learning, LLM inference, time-series forecasting, Computer Vision, Robotics
 - 🎓 Graduating in 2027, open to **AI/ML internships and full-time roles**
@@ -76,6 +77,15 @@ Teaches a simulated **Unitree Go1** quadruped to walk over slopes, stairs and ob
 - Fixed six training failures (reward collapse, a "stand still" optimum, curriculum bugs)
 
 `Python` `PyTorch` `MuJoCo` `PPO` `DAgger` `Reinforcement learning` `Robotics`
+
+### 🦾 Robot Arm Grasping: Camera-Only Student
+Teaches a simulated **Franka Panda** arm to pick up cubes using only a 64x64 colour-and-depth camera and its own joint readings. → [Repo](https://github.com/Anant-srivastav/grasping-arm-rl) · [Report](https://github.com/Anant-srivastav/grasping-arm-rl/blob/main/docs/REPORT.md)
+- A **PPO teacher** that sees the cube's exact position is distilled with **DAgger** into a camera-only student, on scenes with random cube size, weight, friction, colour, lighting and camera position
+- Student: **100%** success over 500 test episodes with a clean camera and **99.6%** with a noisy one (simulation only)
+- Found and fixed a **reward hack**: the teacher kept lifting the cube but never finished the hold. Success went from 22% to 100%
+- Reports what did not work too: a camera student with a turning wrist reached only 66% on rotated cubes, against 91% without the wrist; 42 tests
+
+`Python` `PyTorch` `MuJoCo` `PPO` `DAgger` `Imitation learning` `Robotics`
 
 ### 🚢 Ship Check: Release Readiness for Jira
 A Jira app on Atlassian Forge that answers **"can this release or sprint ship, and if not, what is in the way?"** → [Repo](https://github.com/Anant-srivastav/ship-check)
